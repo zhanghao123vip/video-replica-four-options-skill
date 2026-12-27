@@ -18,7 +18,13 @@ description: 复刻参考视频时先出四条选择（完全复刻 / 换脸其�
 
 ## ④ muse-swap 路线（实测打通版）
 
-依赖 [suoha888/muse-swap](https://github.com/suoha888/muse-swap) 的交接包工具（inspect / build）。注意：该仓库无 LICENSE，内部试用可以，商用分发或写进教材前须取得作者授权；本 Skill 不打包其代码。
+交接包工具随本 Skill 自带（`scripts/pack.py`，原创实现、MIT，仅依赖 Python 标准库 + ffmpeg/ffprobe），开箱可复刻，不依赖第三方仓库：
+
+- `python3 scripts/pack.py inspect <原片> --out <目录>` — 量规格、抽联系表、找切点候选
+- 按 `templates/plan.example.json` 写 plan.json（task / preserve / cast / shots / edges / segments / test）
+- `python3 scripts/pack.py build plan.json --out handoff.zip` — 校验帧段与提示词长度，打包交接 ZIP（含段提示词、timeline、代表帧、SHA256）
+
+工作流灵感来自 [suoha888/muse-swap](https://github.com/suoha888/muse-swap)（该仓库无 LICENSE），本 Skill 不含其代码，关键帧先行是实测补上的核心一步。
 
 1. **inspect 原片**：量死规格（分辨率、帧率、总帧数、时长、音轨、切点），看预览图逐镜确认人物、动作、节拍。不得声称看过没看的画面。
 2. **选脸**：从图库推荐一张并说明理由。测试目的时选与原主差异明显的脸（发色、妆感、脸型至少两项不同），否则换没换无法判定——同型脸是实测踩过的坑。

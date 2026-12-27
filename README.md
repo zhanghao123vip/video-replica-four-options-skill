@@ -24,11 +24,25 @@
 
 测试选脸须与原主差异明显（发色/妆感/脸型至少两项不同），否则换没换无法判定。
 
-## 安装
+## 安装与使用
 
-把 `SKILL.md` 放进你的 Agent 技能目录即可（Muse / Codex / Claude Code / Antigravity 等兼容 Agent Skills 的工具）。
+把整个仓库放进你的 Agent 技能目录即可（Muse / Codex / Claude Code / Antigravity 等兼容 Agent Skills 的工具）。交接包工具自带，开箱可复刻：
 
-④路线依赖 [suoha888/muse-swap](https://github.com/suoha888/muse-swap) 的交接包工具。注意该仓库无 LICENSE，商用分发前请取得作者授权；本仓库不包含其代码。
+```bash
+# 1. 量原片：规格、联系表、切点候选
+python3 scripts/pack.py inspect source.mp4 --out inspect_out
+
+# 2. 按模板写 plan.json（task / preserve / cast / shots / edges / segments / test）
+cp templates/plan.example.json plan.json
+
+# 3. 打包交接 ZIP（段提示词、timeline、代表帧、SHA256 校验）
+python3 scripts/pack.py build plan.json --out handoff.zip
+
+# 自测
+python3 tests/test_pack.py
+```
+
+依赖：Python 3 标准库 + ffmpeg/ffprobe。工作流灵感来自 [suoha888/muse-swap](https://github.com/suoha888/muse-swap)（该仓库无 LICENSE）；本仓库的打包工具为原创实现，不含其代码，关键帧先行是实测补上的核心一步。
 
 ## License
 
